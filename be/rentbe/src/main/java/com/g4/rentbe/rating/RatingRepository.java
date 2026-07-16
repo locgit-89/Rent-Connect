@@ -1,0 +1,13 @@
+package com.g4.rentbe.rating;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface RatingRepository extends JpaRepository<Rating, Long> {
+
+    List<Rating> findByRoomId(Long roomId);
+
+    Optional<Rating> findByRoomIdAndUserId(Long roomId, Long userId);
+}
